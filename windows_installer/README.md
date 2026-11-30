@@ -1,6 +1,6 @@
 # KA Lite Windows installer
 
-This directory builds `KALiteSetup-0.17.5-working.2.exe` (48 MB), a
+This directory builds `KALiteSetup-0.17.5-working.3.exe` (48 MB), a
 self-contained 32-bit Windows installer for the maintenance fork. It bundles:
 
 - Windows Python 2.7.18 (`python\`)
@@ -14,6 +14,10 @@ self-contained 32-bit Windows installer for the maintenance fork. It bundles:
 Without it KA Lite creates a 0-byte database, which leaves `/learn/` empty and
 hides the admin **Videos** menu. Existing valid databases are never
 overwritten.
+
+It also writes `%USERPROFILE%\.kalite\locale\en\en_metadata.json` so the admin
+dashboard does not claim the English language pack is missing when the DB and
+UI translation are already present.
 
 No Python installation, Internet connection, or pip run is needed on the
 target machine.
@@ -77,7 +81,7 @@ Validated on 2026-11-30 with Wine 9.0 on Linux, using a fresh 64-bit
 
 ### Real Windows 11 validation
 
-### Curriculum database bug fix (working.2)
+### Curriculum database bug fix (working.2 / working.3)
 
 The first Windows build shipped without a content database. KA Lite then
 created a 0-byte `content_khan_en.sqlite`, so `/learn/` was empty and the
@@ -94,6 +98,13 @@ normal Start Menu entry:
   Computing, Test prep and Partner content.
 - Logged in as `david`, `/update/videos/` returned HTTP 200 and the **Videos**
   menu was present.
+
+`working.3` additionally writes the English language metadata. The seed script
+was verified in a clean Wine profile (DB + metadata created); the metadata file
+was separately applied to the Windows host and removed the misleading
+“download the full English language pack” admin banner while keeping the
+Videos menu. The host went offline before the final `working.3` installer could
+be deployed there.
 
 The older `working.1` artifact was also installed on the same machine
 (`10.0.26300`, AMD64, elevated SSH session) on 2026-12-01:
@@ -112,8 +123,8 @@ The older `working.1` artifact was also installed on the same machine
 ## Artifact
 
 ```
-dist/KALiteSetup-0.17.5-working.2.exe   (48 MB)
-SHA-256: 12ab217e939ddbb1fc780d1d6a69fea4c8cbf5a0a57a99bde33cde428c7fdd6a
+dist/KALiteSetup-0.17.5-working.3.exe   (48 MB)
+SHA-256: 2897593cad75ebca653ed6b7ade2938ceb59dc39fbfd21b91ba7c179926b27c2
 ```
 
 ## Notes

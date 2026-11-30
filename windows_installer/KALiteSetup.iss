@@ -3,7 +3,7 @@
 ; Requires app\python (see build-windows-installer.sh).
 
 #define MyAppName "KA Lite"
-#define MyAppVersion "0.17.5-working.2"
+#define MyAppVersion "0.17.5-working.3"
 #define MyAppPublisher "KA Lite Maintenance Fork"
 #define MyAppURL "https://github.com/mesangbedo-source/ka-lite"
 #define MyAppExeName "Start KA Lite.bat"

@@ -32,7 +32,8 @@ Uninstalling KA Lite does NOT delete this folder.
 
 The English curriculum database is bundled and copied into
 %USERPROFILE%\.kalite\database\content_khan_en.sqlite on first launch.
-This makes the Learn topics and the admin Videos menu available offline.
+The English language metadata is installed at the same time. This makes
+the Learn topics and the admin Videos menu available offline.
 
 Khan Academy video files themselves are not bundled. Put them in
 %USERPROFILE%\.kalite\content, or serve them from the Khan Academy
