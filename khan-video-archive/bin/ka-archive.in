@@ -1,0 +1,12 @@
+#!/bin/sh
+# Wrapper installed by khan-video-archive/install.sh.
+set -eu
+CONFIG=${KA_ARCHIVE_CONFIG:-@CONFIG@}
+if [ -r "$CONFIG" ]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "$CONFIG"
+    set +a
+fi
+cd "@PREFIX@"
+exec /usr/bin/python3 -m ka_archive "$@"

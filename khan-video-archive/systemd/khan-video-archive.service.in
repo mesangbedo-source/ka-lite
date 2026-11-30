@@ -1,0 +1,32 @@
+[Unit]
+Description=KA Lite Khan Academy video archive worker (resumable, priority-ordered)
+Documentation=file://@PREFIX@/README.md
+RequiresMountsFor=@ARCHIVE@
+After=network-online.target docker.service
+Wants=network-online.target
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@PREFIX@
+EnvironmentFile=@CONFIG@
+ExecStart=/usr/bin/python3 -m ka_archive run --quiet
+
+# 0 = queue exhausted, 3 = storage reserve reached, 4 = interrupted,
+# 6 = only unavailable content remains.  None are failures.
+SuccessExitStatus=0 3 4 6
+Restart=on-failure
+RestartSec=300
+
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+CPUSchedulingPolicy=batch
+TimeoutStopSec=300
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

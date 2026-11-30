@@ -1,0 +1,18 @@
+# Runtime media and state are never committed.
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4a
+*.part
+*.info.json
+Khan-Academy-Archive/
+exports-staging/
+backups/
+archive-state.sqlite*
+*.log
+
+# Local configuration and test scratch.
+archive.env
+__pycache__/
+*.pyc
