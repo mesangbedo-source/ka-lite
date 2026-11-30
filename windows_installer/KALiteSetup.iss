@@ -3,7 +3,7 @@
 ; Requires app\python (see build-windows-installer.sh).
 
 #define MyAppName "KA Lite"
-#define MyAppVersion "0.17.5-working.1"
+#define MyAppVersion "0.17.5-working.2"
 #define MyAppPublisher "KA Lite Maintenance Fork"
 #define MyAppURL "https://github.com/mesangbedo-source/ka-lite"
 #define MyAppExeName "Start KA Lite.bat"
@@ -47,6 +47,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "app\python\*"; DestDir: "{app}\python"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "app\ka-lite-content\*"; DestDir: "{app}\ka-lite-content"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "app\*.bat"; DestDir: "{app}"; Flags: ignoreversion
 Source: "app\*.py"; DestDir: "{app}"; Flags: ignoreversion
 Source: "app\README.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme

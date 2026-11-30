@@ -1,12 +1,19 @@
 # KA Lite Windows installer
 
-This directory builds `KALiteSetup-0.17.5-working.1.exe` (37 MB), a
+This directory builds `KALiteSetup-0.17.5-working.2.exe` (48 MB), a
 self-contained 32-bit Windows installer for the maintenance fork. It bundles:
 
 - Windows Python 2.7.18 (`python\`)
 - KA Lite 0.17.5 with its dependencies (`python\Lib\site-packages\kalite`)
 - the compiled frontend bundles from `ka-lite-static` 0.17.5
+- the English curriculum database (`ka-lite-content\content_khan_en.sqlite`)
 - Inno Setup launchers and Start Menu shortcuts
+
+`Start KA Lite.bat` seeds the curriculum database into
+`%USERPROFILE%\.kalite\database\content_khan_en.sqlite` before first launch.
+Without it KA Lite creates a 0-byte database, which leaves `/learn/` empty and
+hides the admin **Videos** menu. Existing valid databases are never
+overwritten.
 
 No Python installation, Internet connection, or pip run is needed on the
 target machine.
@@ -70,7 +77,25 @@ Validated on 2026-11-30 with Wine 9.0 on Linux, using a fresh 64-bit
 
 ### Real Windows 11 validation
 
-The final artifact was also installed on a physical Windows 11 machine
+### Curriculum database bug fix (working.2)
+
+The first Windows build shipped without a content database. KA Lite then
+created a 0-byte `content_khan_en.sqlite`, so `/learn/` was empty and the
+admin **Videos** menu was missing. `working.2` bundles the real 90 MB
+curriculum database and seeds it on first launch.
+
+Validated on the physical Windows 11 machine by deliberately replacing the
+database with a 0-byte file, installing `working.2`, and launching only the
+normal Start Menu entry:
+
+- `seed_content.py` reported “Seeding English curriculum database (90 MB)”
+  and installed 94,892,032 bytes.
+- `/learn/` showed Math, Science, Economics and finance, Arts and humanities,
+  Computing, Test prep and Partner content.
+- Logged in as `david`, `/update/videos/` returned HTTP 200 and the **Videos**
+  menu was present.
+
+The older `working.1` artifact was also installed on the same machine
 (`10.0.26300`, AMD64, elevated SSH session) on 2026-12-01:
 
 - Smart App Control initially blocked the unsigned installer. After disabling
@@ -87,8 +112,8 @@ The final artifact was also installed on a physical Windows 11 machine
 ## Artifact
 
 ```
-dist/KALiteSetup-0.17.5-working.1.exe
-SHA-256: dad7fcaf3b4d60525bffed54c4d8e33c9e68f00da1312bfb0044009767d68329
+dist/KALiteSetup-0.17.5-working.2.exe   (48 MB)
+SHA-256: 12ab217e939ddbb1fc780d1d6a69fea4c8cbf5a0a57a99bde33cde428c7fdd6a
 ```
 
 ## Notes
@@ -98,5 +123,7 @@ SHA-256: dad7fcaf3b4d60525bffed54c4d8e33c9e68f00da1312bfb0044009767d68329
   Smart App Control enabled will block it entirely; sign the installer with a
   trusted code-signing certificate before distributing it to such machines.
 - User data lives in `%USERPROFILE%\.kalite` and is kept on uninstall.
-- Content packs and videos are not bundled.
+- The curriculum database is bundled, so Learn topics and the Videos menu work
+  offline. Video files themselves are not bundled; place them in
+  `%USERPROFILE%\.kalite\content`.
 - Inno Setup 5.5.3 is vendored in `inno-compiler/`; it runs under Wine.

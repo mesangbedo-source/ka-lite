@@ -30,10 +30,13 @@ User data (database, settings, downloaded content) is stored in:
 
 Uninstalling KA Lite does NOT delete this folder.
 
-This installer does not bundle Khan Academy videos or content packs.
-Install a content pack from the KA Lite admin interface, or run:
-    python\python.exe -m kalite manage retrievecontentpack local en en.zip
-from the installation directory.
+The English curriculum database is bundled and copied into
+%USERPROFILE%\.kalite\database\content_khan_en.sqlite on first launch.
+This makes the Learn topics and the admin Videos menu available offline.
+
+Khan Academy video files themselves are not bundled. Put them in
+%USERPROFILE%\.kalite\content, or serve them from the Khan Academy
+archive service included in this repository.
 
 ADMINISTRATION
 --------------

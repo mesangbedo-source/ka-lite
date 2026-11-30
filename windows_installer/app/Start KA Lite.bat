@@ -19,6 +19,10 @@ echo   database is initialized. Later starts are much faster.
 echo ============================================================
 echo.
 
+rem Seed the bundled English curriculum database on first launch (or after
+rem an interrupted install that left a 0-byte database).
+"%~dp0python\python.exe" "%~dp0seed_content.py"
+
 rem Open the browser once the server is accepting connections.
 start "" /b "%~dp0python\pythonw.exe" "%~dp0open_browser.py"
 
