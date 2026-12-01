@@ -204,5 +204,8 @@ DeepSeek V4.1 Flash) and reviewed against the recovered curriculum database.
 The human owner decided licensing and publication. It is not Learning
 Equality code and no upstream pull request is implied.
 
+See `CONTRIBUTION.md` for the full provenance note, AI disclosure, upstream
+policy review, validation environment, and known limitations.
+
 KA Lite itself is MIT-licensed by Learning Equality. See the repository
 `LICENSE` and the copy in this directory.

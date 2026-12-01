@@ -206,9 +206,9 @@ fi
 rsync -a --delete \
     --exclude '__pycache__' \
     "$HERE/ka_archive" "$HERE/tests" "$HERE/dedupe-hardlink.py" \
-    "$HERE/README.md" "$HERE/LICENSE" "$PREFIX/" 2>/dev/null || {
+    "$HERE/README.md" "$HERE/CONTRIBUTION.md" "$HERE/LICENSE" "$PREFIX/" 2>/dev/null || {
         cp -a "$HERE/ka_archive" "$HERE/tests" "$HERE/dedupe-hardlink.py" \
-            "$HERE/README.md" "$HERE/LICENSE" "$PREFIX/"
+            "$HERE/README.md" "$HERE/CONTRIBUTION.md" "$HERE/LICENSE" "$PREFIX/"
     }
 
 install -d -m 0750 "$CONFIG_DIR"
